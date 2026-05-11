@@ -1,0 +1,40 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+}
+
+.status-badge.applied {
+  background: var(--yellow-soft);
+  color: var(--yellow);
+}
+
+.status-badge.accepted {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.status-badge.rejected {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.status-badge.active {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.status-badge.closed {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.status-badge.pending {
+  background: var(--yellow-soft);
+  color: var(--yellow);
+}

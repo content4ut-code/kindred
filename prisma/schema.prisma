@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Gig {
+  id               Int           @id @default(autoincrement())
+  title            String
+  shortDescription String?
+  description      String
+  budget           String
+  timeline         String
+  category         String        @default("General")
+  brand            String        @default("Unknown Brand")
+  deliverables     String[]      @default([])
+  status           String        @default("active")
+  createdAt        DateTime      @default(now())
+  applications     Application[]
+}
+
+model Application {
+  id        Int      @id @default(autoincrement())
+  gigId     Int
+  gig       Gig      @relation(fields: [gigId], references: [id])
+  name      String
+  email     String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+}
